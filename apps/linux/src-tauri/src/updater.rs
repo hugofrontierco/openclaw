@@ -288,7 +288,7 @@ fn activate(app: &AppHandle, relaunch: bool) {
         ClaimedAction::None => {}
         ClaimedAction::OpenDownloadPage => {
             if let Err(error) = open_release_page(app.clone()) {
-                crate::notify::notify(app, "OpenClaw", &error);
+                crate::notify::notify(app, "FC Cowork", &error);
             }
         }
         ClaimedAction::Restart => app.restart(),
@@ -559,7 +559,7 @@ fn deliver_result<S: Serialize + Clone>(
             .is_some_and(|view| matches!(view.window().is_focused(), Ok(false))),
     };
     if notify {
-        crate::notify::notify(app, "OpenClaw", notification_body);
+        crate::notify::notify(app, "FC Cowork", notification_body);
     }
 }
 

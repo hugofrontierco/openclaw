@@ -239,7 +239,7 @@ pub fn build(
         .item(&crate::gateway_windows::menu(app.handle())?)
         .separator()
         .text(QUICKCHAT_ID, "Quick Chat")
-        .text(OPEN_ID, "Open OpenClaw")
+        .text(OPEN_ID, "Open FC Cowork")
         .text(CONNECTION_SETTINGS_ID, "Connection Settings")
         .text(CHROME_EXTENSION_ID, "Set Up Chrome Extension…")
         .text(CHECK_UPDATES_ID, "Check for Updates")
@@ -263,7 +263,7 @@ pub fn build(
     let menu_builder = menu_builder.item(&runtime_action);
     let menu = menu_builder
         .separator()
-        .text(QUIT_ID, "Quit OpenClaw")
+        .text(QUIT_ID, "Quit FC Cowork")
         .build()?;
 
     // macOS draws menu bar icons from the alpha channel alone (see
@@ -386,7 +386,7 @@ pub fn open_dashboard(app: &AppHandle) {
                     .submit_connect(),
                 Err(error) => {
                     eprintln!("{error}");
-                    crate::notify::notify(&current_app, "OpenClaw", &error);
+                    crate::notify::notify(&current_app, "FC Cowork", &error);
                 }
             }
         }) {

@@ -102,17 +102,17 @@ function render({
     elements.activityLabel.textContent = activity;
   }
   const bundled = bundledRuntimeLabel();
-  elements.installButton.textContent = bundled ? "Install bundled OpenClaw" : "Install OpenClaw";
+  elements.installButton.textContent = bundled ? "Install bundled FC Cowork" : "Install FC Cowork";
   elements.bundledInstall.textContent = bundled
     ? `Bundled with app v${firstRunBuild.version} · ${bundled}` : "";
   show(elements.bundledInstall, Boolean(bundled));
   show(elements.channelLabel, !bundled);
   show(elements.channelField, !bundled);
   elements.installHint.textContent = bundled
-    ? "Installs this app's bundled OpenClaw runtime in ~/.openclaw. Update the desktop app to change versions."
+    ? "Installs this app's bundled FC Cowork runtime in ~/.openclaw. Update the desktop app to change versions."
     : firstRunBuild?.platform === "freebsd"
       ? "Installs the CLI in ~/.openclaw using your system Node.js and npm."
-      : "Installs OpenClaw and its managed runtime in ~/.openclaw.";
+      : "Installs FC Cowork and its managed runtime in ~/.openclaw.";
   show(elements.installControls, showInstall);
   show(elements.actionControls, false);
   show(elements.editConnection, false);
@@ -149,7 +149,7 @@ function formatInstallLine(line) {
     {
       node: "Node runtime",
       git: "Git checkout",
-      openclaw: "OpenClaw CLI",
+      openclaw: "FC Cowork CLI",
       "gateway-service": "Gateway service",
       "control-ui": "Control UI build",
       "cli-build": "CLI build",
@@ -201,7 +201,7 @@ function friendlyError(error) {
   if (typeof error === "string") {
     return error;
   }
-  return error?.message || "OpenClaw could not complete the operation.";
+  return error?.message || "FC Cowork could not complete the operation.";
 }
 
 function gatewayHost(gateway) {
@@ -217,7 +217,7 @@ function renderGateways(gateways) {
   if (!gateways.length) {
     const empty = document.createElement("p");
     empty.className = "discovery-empty";
-    empty.textContent = "Looking for nearby OpenClaw gateways…";
+    empty.textContent = "Looking for nearby FC Cowork gateways…";
     elements.gatewayList.append(empty);
     return;
   }
@@ -301,13 +301,13 @@ async function refreshGateways() {
 async function connect(action) {
   render(action ? {
     activity: `${action === "restart" ? "Restarting" : "Starting"} gateway…`,
-    description: "OpenClaw is waiting for the local gateway to become healthy.",
+    description: "FC Cowork is waiting for the local gateway to become healthy.",
     eyebrow: "GATEWAY",
     title: "One moment",
   } : {
     activity: "Checking local services…",
-    description: "Finding your gateway and preparing OpenClaw.",
-    title: "Connecting to OpenClaw",
+    description: "Finding your gateway and preparing FC Cowork.",
+    title: "Connecting to FC Cowork",
   });
   try {
     if (action) {
@@ -339,7 +339,7 @@ function renderWelcome() {
       "Your personal AI assistant, living wherever you choose. It answers questions, works with your files and apps, and can chat with you wherever you are.",
     dot: "idle",
     eyebrow: "WELCOME",
-    title: "Welcome to OpenClaw",
+    title: "Welcome to FC Cowork",
   });
   show(elements.discovery, false);
   show(elements.welcomeScreen, true);
@@ -355,7 +355,7 @@ function renderConnectionChoices(error = null) {
   render({
     description: error || (freebsd
       ? "On FreeBSD, install the CLI if needed, then start your Gateway with the openclaw package service or run openclaw gateway run in a terminal. Connect here using the same account you used for onboarding."
-      : "Most people choose this computer. OpenClaw installs everything and keeps your assistant running in the background."),
+      : "Most people choose this computer. FC Cowork installs everything and keeps your assistant running in the background."),
     dot: error ? "error" : "idle",
     eyebrow: "CHOOSE YOUR GATEWAY",
     title: "Where should your assistant live?",
@@ -379,7 +379,7 @@ function selectConnection(connection) {
   show(elements.remoteDetails, isRemote);
   show(elements.setupContinue, !isRemote && !editingConnection);
   elements.setupContinue.textContent = bundledRuntimeLabel() && firstRunPhase === "missingCli"
-    ? "Install bundled OpenClaw" : "Continue";
+    ? "Install bundled FC Cowork" : "Continue";
   show(elements.discovery, isRemote);
   if (isRemote) {
     void refreshGateways();
@@ -424,7 +424,7 @@ async function continueLocalSetup() {
         firstRunBuild?.platform === "freebsd"
           ? "Connecting to your local Gateway…"
           : "Starting your local Gateway…",
-      description: "OpenClaw is preparing your assistant on this computer.",
+      description: "FC Cowork is preparing your assistant on this computer.",
       eyebrow: "FIRST-RUN SETUP",
       title: "Preparing your companion",
     });
@@ -440,7 +440,7 @@ async function continueLocalSetup() {
       description:
         firstRunBuild?.platform === "freebsd"
           ? "Install a compatible system Node.js and npm before installing the CLI. Then start your Gateway with the package service or openclaw gateway run."
-          : "This development build works best with a matching OpenClaw release channel.",
+          : "This development build works best with a matching FC Cowork release channel.",
       eyebrow: "FIRST-RUN SETUP",
       showInstall: true,
       title: "Choose a release channel",
@@ -613,13 +613,13 @@ async function install() {
   elements.logStatus.textContent = "RUNNING";
   show(elements.logWrap, true);
   render({
-    activity: "Installing OpenClaw…",
+    activity: "Installing FC Cowork…",
     description:
       bundledRuntimeLabel()
-        ? "This app's bundled OpenClaw runtime is being installed in your home directory."
+        ? "This app's bundled FC Cowork runtime is being installed in your home directory."
         : firstRunBuild?.platform === "freebsd"
         ? "Installing the CLI requires a compatible system Node.js and npm. Start the Gateway with the package service or in a terminal after installation."
-        : "OpenClaw and its managed runtime are being installed in your home directory.",
+        : "FC Cowork and its managed runtime are being installed in your home directory.",
     eyebrow: "INSTALLING",
     title: "Preparing your companion",
   });
@@ -635,7 +635,7 @@ async function install() {
       dot: "error",
       eyebrow: "SETUP ISSUE",
       showInstall: true,
-      title: "OpenClaw needs attention",
+      title: "FC Cowork needs attention",
     });
   } finally {
     elements.installButton.disabled = false;
@@ -654,7 +654,7 @@ function renderRetry(message) {
       // A broken managed CLI can only be replaced by reinstalling; retry alone
       // must never be the sole exit from a connection failure.
       showInstall: true,
-      title: "OpenClaw needs attention",
+      title: "FC Cowork needs attention",
     },
     connect,
   );
@@ -717,7 +717,7 @@ await listen("install-progress", ({ payload }) => appendLog(payload.line));
 await listen("updater://not-available", () => {
   renderUpdate({
     message: "No update is available.",
-    title: "OpenClaw is up to date",
+    title: "FC Cowork is up to date",
   });
 });
 await listen("updater://available", ({ payload }) => {
@@ -795,7 +795,7 @@ if (firstRunBuild?.runtimeFlavor === "jit" || firstRunBuild?.runtimeFlavor === "
   if (firstRunBuild.testProfile) {
     elements.runtimeFlavor.textContent += ` · PROFILE ${firstRunBuild.testProfile.toUpperCase()}`;
   }
-  elements.runtimeFlavor.title = `OpenClaw ${firstRunBuild.version}`;
+  elements.runtimeFlavor.title = `FC Cowork ${firstRunBuild.version}`;
   show(elements.runtimeFlavor, true);
   show(elements.runtimeSeparator, true);
 }
@@ -805,17 +805,17 @@ if (mode === "connectionSettings") {
   renderRemoteRetry();
 } else if (mode === "missingCli") {
   render({
-    description: "Install the OpenClaw CLI to connect to a local Gateway.",
+    description: "Install the FC Cowork CLI to connect to a local Gateway.",
     dot: "idle",
     eyebrow: "CLI REQUIRED",
     showInstall: true,
-    title: "OpenClaw needs the CLI",
+    title: "FC Cowork needs the CLI",
   });
 } else if (mode === "reconnecting") {
   render({
     activity: "Retrying every few seconds…",
     description:
-      "The gateway connection dropped. OpenClaw will reconnect automatically.",
+      "The gateway connection dropped. FC Cowork will reconnect automatically.",
     eyebrow: "GATEWAY OFFLINE",
     title: "Reconnecting",
   });
@@ -827,7 +827,7 @@ if (mode === "connectionSettings") {
         "The gateway is stopped. The desktop companion will remain available in the tray.",
       dot: "idle",
       eyebrow: "GATEWAY STOPPED",
-      title: "OpenClaw is standing by",
+      title: "FC Cowork is standing by",
     },
     () => connect("start"),
   );
